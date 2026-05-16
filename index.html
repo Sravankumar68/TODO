@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyFlow - Task & Performance Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-particle p1"></div>
+        <div class="bg-particle p2"></div>
+        <div class="bg-particle p3"></div>
+        <div class="bg-particle p4"></div>
+        <div class="bg-gradient"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>DailyFlow</span>
+            </div>
+            <div class="current-date" id="currentDate"></div>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="streak-badge" id="streakBadge">
+                <i class="fas fa-fire"></i>
+                <span id="streakCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+        <!-- Stats Cards -->
+        <section class="stats-grid">
+            <div class="stat-card today-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="todayTasks">0</div>
+                    <div class="stat-label">Today's Tasks</div>
+                    <div class="stat-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="todayProgress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card weekly-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="weeklyScore">0%</div>
+                    <div class="stat-label">Weekly Performance</div>
+                    <div class="comparison">
+                        <span class="comparison-text" id="weeklyComparison">+12%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card monthly-card">
+                <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number" id="monthlyScore">0%</div>
+                    <div class="stat-label">Monthly Goal</div>
+                    <div class="comparison">
+                        <span class="comparison-text" id="monthlyComparison">vs last month</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task Input -->
+        <section class="task-input-section">
+            <div class="task-input-container">
+                <input type="text" id="taskInput" placeholder="What will you accomplish today? 💪">
+                <div class="input-actions">
+                    <select id="taskPriority">
+                        <option value="low">😌 Easy</option>
+                        <option value="medium" selected>⚡ Normal</option>
+                        <option value="high">🔥 Hard</option>
+                    </select>
+                    <button id="addTaskBtn" class="add-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="streakChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Today's Tasks -->
+        <section class="tasks-section">
+            <div class="section-header">
+                <h2>Today's Focus <i class="fas fa-tasks"></i></h2>
+                <div class="section-controls">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Done</button>
+                </div>
+            </div>
+            <div class="tasks-list" id="tasksList"></div>
+        </section>
+
+        <!-- Achievements -->
+        <section class="achievements-section">
+            <h2>Your Achievements <i class="fas fa-medal"></i></h2>
+            <div class="achievements-grid" id="achievementsGrid"></div>
+        </section>
+    </main>
+
+    <!-- Add CSS for Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
